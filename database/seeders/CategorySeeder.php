@@ -44,18 +44,20 @@ class CategorySeeder extends Seeder
 
         $sort = 0;
         foreach ($categories as $cat) {
-            $parent = Category::create([
-                'name'       => $cat['name'],
+            $parent = Category::firstOrCreate([
                 'slug'       => \Illuminate\Support\Str::slug($cat['name']),
+            ], [
+                'name'       => $cat['name'],
                 'is_active'  => true,
                 'sort_order' => ++$sort,
             ]);
 
             foreach ($cat['children'] as $childName) {
-                Category::create([
+                Category::firstOrCreate([
+                    'slug'       => \Illuminate\Support\Str::slug($childName),
+                ], [
                     'parent_id'  => $parent->id,
                     'name'       => $childName,
-                    'slug'       => \Illuminate\Support\Str::slug($childName),
                     'is_active'  => true,
                     'sort_order' => 0,
                 ]);
